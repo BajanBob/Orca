@@ -42,6 +42,8 @@ DEFAULTS = {
     "aprs": {"mode": "sim", "callsign": "", "transmit": False, "watch": []},
     "uranus": {"mode": "sim", "port": 2237},
     "syslog": {"mode": "sim", "port": 5514},
+    # Albatross GPU SDR node (github.com/BajanBob/Albatross): off | http
+    "albatross": {"mode": "off", "url": "http://127.0.0.1:8074", "every_s": 5, "lost_s": 300},
     "protected_extra": [],
     "anomaly_z": 6.0,
     # Phase 4 mesh: peers for off-grid sync (empty = single node). Transport is

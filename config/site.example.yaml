@@ -70,6 +70,10 @@ aprs:
 # ---- Uranus (WSJT-X UDP: FT8/FT4/WSPR) -------------------------------------
 uranus: {mode: sim, port: 2237}  # mode: sim | udp
 
+# ---- Albatross (GPU SDR signal identification) ------------------------------
+# Pulls identified emitters from an Albatross node's /api/emitters.
+albatross: {mode: off, url: "http://127.0.0.1:8074", every_s: 5, lost_s: 300}   # mode: off | http
+
 # ---- Network (syslog) ---------------------------------------------------------
 syslog: {mode: sim, port: 5514}   # mode: sim | udp
 

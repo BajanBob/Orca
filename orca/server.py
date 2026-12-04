@@ -13,7 +13,7 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, HTMLResponse
 
 from . import __version__
-from .adapters import AprsAdapter, GpsdAdapter, NmeaSerialAdapter, SimGnssAdapter, UranusAdapter
+from .adapters import AlbatrossAdapter, AprsAdapter, GpsdAdapter, NmeaSerialAdapter, SimGnssAdapter, UranusAdapter
 from .adapters.network_syslog import SyslogAdapter
 from .agents import Audit, llm_triage, triage_text, write_report
 from .bands import BANDS, FRONTENDS, RECEIVERS, describe_plan, plan
@@ -157,6 +157,10 @@ class Orca:
         self.adapters["uranus"] = UranusAdapter(self.node, "sim" if u["mode"] == "sim" else "udp", u.get("port", 2237))
         s = self.cfg["syslog"]
         self.adapters["syslog"] = SyslogAdapter(self.node, s["mode"], s.get("port", 5514), self.scenarios)
+        al = self.cfg.get("albatross", {})
+        self.adapters["albatross"] = AlbatrossAdapter(self.node, al.get("mode", "off"),
+                                                      al.get("url", "http://127.0.0.1:8074"),
+                                                      al.get("every_s", 5), al.get("lost_s", 300))
 
     # ------------------------------------------------------------ events
     def emit(self, ev: Event):
